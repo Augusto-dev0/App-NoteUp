@@ -1,0 +1,859 @@
+{
+  "info": {
+    "name": "NoteUp API",
+    "description": "Coleção da API do NoteUp. As pastas estão na ordem certa para rodar tudo de uma vez (Run collection). O login guarda o token na variável {{token}}. A pasta 8 apaga o usuário do seed, então reimporte banco/seed.sql depois (npm run banco:seed). Detalhes em docs/API.md.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "listaId",
+      "value": "1"
+    },
+    {
+      "key": "lembreteId",
+      "value": "1"
+    },
+    {
+      "key": "subtarefaId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Saúde",
+      "item": [
+        {
+          "name": "Servidor e banco estão no ar?",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/saude",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "saude"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Autenticação",
+      "item": [
+        {
+          "name": "Cadastrar (email novo a cada execução)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/cadastro",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "cadastro"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Maria Silva\",\n  \"email\": \"maria{{$timestamp}}@email.com\",\n  \"senha\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const corpo = pm.response.json();",
+                  "if (corpo.token) pm.collectionVariables.set('token', corpo.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login (usuário do seed)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo@noteup.com\",\n  \"senha\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const corpo = pm.response.json();",
+                  "if (corpo.token) pm.collectionVariables.set('token', corpo.token);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Usuário",
+      "item": [
+        {
+          "name": "Meu perfil",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "me"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar nome",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "me"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Novo Nome\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Remover foto",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "me"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"foto\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Listas",
+      "item": [
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/listas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "listas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/listas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "listas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Faculdade\",\n  \"cor\": \"#3949AB\",\n  \"icone\": \"book\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const corpo = pm.response.json();",
+                  "if (corpo.id) pm.collectionVariables.set('listaId', corpo.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/listas/{{listaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "listas",
+                "{{listaId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Estudos\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Lembretes",
+      "item": [
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/lembretes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lembretes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Entregar projeto AV2\",\n  \"notas\": \"Subir tudo no Classroom\",\n  \"dataHora\": \"2026-12-03T20:00:00\",\n  \"categoria\": \"Estudo\",\n  \"url\": \"https://classroom.google.com\",\n  \"prioridade\": \"alta\",\n  \"listaId\": \"{{listaId}}\",\n  \"antecipacao\": \"1d\",\n  \"repeticao\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const corpo = pm.response.json();",
+                  "if (corpo.id) pm.collectionVariables.set('lembreteId', corpo.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/lembretes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lembretes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar com filtros",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/lembretes?busca=projeto&prioridade=alta&concluido=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lembretes"
+              ],
+              "query": [
+                {
+                  "key": "busca",
+                  "value": "projeto"
+                },
+                {
+                  "key": "prioridade",
+                  "value": "alta"
+                },
+                {
+                  "key": "concluido",
+                  "value": "false"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/lembretes/{{lembreteId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lembretes",
+                "{{lembreteId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/lembretes/{{lembreteId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lembretes",
+                "{{lembreteId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Entregar projeto AV2 (final)\",\n  \"prioridade\": \"media\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Concluir",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/lembretes/{{lembreteId}}/concluir",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lembretes",
+                "{{lembreteId}}",
+                "concluir"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"concluido\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Subtarefas",
+      "item": [
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/lembretes/{{lembreteId}}/subtarefas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lembretes",
+                "{{lembreteId}}",
+                "subtarefas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Gravar o vídeo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const corpo = pm.response.json();",
+                  "if (corpo.id) pm.collectionVariables.set('subtarefaId', corpo.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Marcar como concluída",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/subtarefas/{{subtarefaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "subtarefas",
+                "{{subtarefaId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"concluida\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Excluir",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/subtarefas/{{subtarefaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "subtarefas",
+                "{{subtarefaId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Lixeira e exclusões",
+      "item": [
+        {
+          "name": "Lembrete: mover para a lixeira",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/lembretes/{{lembreteId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lembretes",
+                "{{lembreteId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lembretes: listar lixeira",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/lembretes/lixeira",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lembretes",
+                "lixeira"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lembrete: restaurar",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/lembretes/{{lembreteId}}/restaurar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lembretes",
+                "{{lembreteId}}",
+                "restaurar"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lembrete: mover para a lixeira de novo",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/lembretes/{{lembreteId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lembretes",
+                "{{lembreteId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lembrete: excluir definitivamente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/lembretes/{{lembreteId}}/definitivo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lembretes",
+                "{{lembreteId}}",
+                "definitivo"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lembretes: esvaziar lixeira",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/lembretes/lixeira",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lembretes",
+                "lixeira"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lista: mover para a lixeira",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/listas/{{listaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "listas",
+                "{{listaId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listas: listar lixeira",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/listas/lixeira",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "listas",
+                "lixeira"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lista: restaurar",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/listas/{{listaId}}/restaurar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "listas",
+                "{{listaId}}",
+                "restaurar"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lista: mover para a lixeira de novo",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/listas/{{listaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "listas",
+                "{{listaId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lista: excluir definitivamente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/listas/{{listaId}}/definitivo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "listas",
+                "{{listaId}}",
+                "definitivo"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listas: esvaziar lixeira",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/listas/lixeira",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "listas",
+                "lixeira"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Conta (rode por último)",
+      "item": [
+        {
+          "name": "Excluir conta (apaga o usuário do token e todos os dados dele)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "me"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"senha\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
