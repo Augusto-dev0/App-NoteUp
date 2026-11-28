@@ -41,7 +41,7 @@ NoteUp/
 ### 1. Clonar o repositório
 
 ```bash
-git clone <link-do-repositorio>
+git clone <https://github.com/Augusto-dev0/App-NoteUp.git>
 cd NoteUp
 ```
 
