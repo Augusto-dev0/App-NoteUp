@@ -15,7 +15,8 @@ Instituição: UNINASSAU
 | Integração do app com a API: lembretes e lixeira | `app/src/context/LembretesContext.jsx`, `services/lembretesService.js`, `adaptadores.js` | |
 | Login, cadastro, sessão e perfil no app | `app/src/context/AuthContext.jsx`, `screens/Auth/`, `screens/Perfil/` | |
 | Tela de criar lembrete, API externa e componentes | `screens/Lembrete/CriarLembreteScreen.jsx`, `services/feriadosService.js`, `components/` | |
-| Listas, Home, Busca, testes e documentação | `screens/Listas/`, `screens/Home/`, `screens/Busca/`, `backend/tests/`, `docs/` | |
+| Listas, Home, Busca e documentação | `screens/Listas/`, `screens/Home/`, `screens/Busca/`, `docs/` | |
+| Testes no celular, correção de bugs e rótulos dos detalhes do lembrete | `docs/PLANO_DE_TESTES.md`, `screens/Lembrete/DetalhesLembreteScreen.jsx`, `utils/` | |
 
 ## Integrantes
 

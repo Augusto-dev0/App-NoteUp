@@ -99,6 +99,7 @@ Para entrar com a conta de exemplo (criada pelo seed): `demo@noteup.com` e senha
 |---|---|
 | O app mostra "Não foi possível conectar ao servidor" | Confira se o backend está rodando e se o celular está na mesma rede. No Windows, libere o Node.js no firewall para redes privadas (a porta 3000 precisa aceitar conexões) |
 | Mesmo na mesma rede o app não conecta | Crie `app/.env` copiando `app/.env.example` e coloque o IP do computador em `EXPO_PUBLIC_API_URL`. Depois rode `npx expo start -c` |
+| `/saude` responde "Banco de dados indisponível" | O backend está no ar, mas não alcança o MySQL. Olhe o terminal do backend: ele mostra o motivo logo na partida. Normalmente é o MySQL desligado (Start no XAMPP), o banco ainda não criado (`npm run banco:seed`) ou usuário e senha errados no `.env` |
 | `ER_ACCESS_DENIED_ERROR` ao criar o banco | Usuário ou senha do MySQL diferentes do padrão. Ajuste `DB_USER` e `DB_PASSWORD` em `backend/.env` |
 | `ECONNREFUSED` ao criar o banco | O MySQL não está ligado ou usa outra porta. Confira `DB_PORT` |
 | O Expo avisa que alguma versão de pacote não bate | Rode `npx expo install --check` dentro de `app/` |
