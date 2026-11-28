@@ -8,13 +8,13 @@ Público-alvo: estudantes, trabalhadores e qualquer pessoa que precise organizar
 
 ## Tecnologias
 
-| Parte | Tecnologia |
-|---|---|
-| App | React Native com Expo, React Navigation (Stack e Bottom Tabs), axios, AsyncStorage |
-| Backend | Node.js, Express, JWT, bcryptjs |
-| Banco de dados | MySQL (testado também no MariaDB do XAMPP) |
-| API externa | BrasilAPI, feriados nacionais |
-| Ferramentas | GitHub, Figma, Trello |
+| Parte          | Tecnologia                                                                         |
+| -------------- | ---------------------------------------------------------------------------------- |
+| App            | React Native com Expo, React Navigation (Stack e Bottom Tabs), axios, AsyncStorage |
+| Backend        | Node.js, Express, JWT, bcryptjs                                                    |
+| Banco de dados | MySQL (testado também no MariaDB do XAMPP)                                         |
+| API externa    | BrasilAPI, feriados nacionais                                                      |
+| Ferramentas    | GitHub, Figma, Trello                                                              |
 
 ## Estrutura do repositório
 
@@ -95,14 +95,14 @@ Para entrar com a conta de exemplo (criada pelo seed): `demo@noteup.com` e senha
 
 ### Problemas comuns
 
-| Sintoma | O que fazer |
-|---|---|
-| O app mostra "Não foi possível conectar ao servidor" | Confira se o backend está rodando e se o celular está na mesma rede. No Windows, libere o Node.js no firewall para redes privadas (a porta 3000 precisa aceitar conexões) |
-| Mesmo na mesma rede o app não conecta | Crie `app/.env` copiando `app/.env.example` e coloque o IP do computador em `EXPO_PUBLIC_API_URL`. Depois rode `npx expo start -c` |
-| `/saude` responde "Banco de dados indisponível" | O backend está no ar, mas não alcança o MySQL. Olhe o terminal do backend: ele mostra o motivo logo na partida. Normalmente é o MySQL desligado (Start no XAMPP), o banco ainda não criado (`npm run banco:seed`) ou usuário e senha errados no `.env` |
-| `ER_ACCESS_DENIED_ERROR` ao criar o banco | Usuário ou senha do MySQL diferentes do padrão. Ajuste `DB_USER` e `DB_PASSWORD` em `backend/.env` |
-| `ECONNREFUSED` ao criar o banco | O MySQL não está ligado ou usa outra porta. Confira `DB_PORT` |
-| O Expo avisa que alguma versão de pacote não bate | Rode `npx expo install --check` dentro de `app/` |
+| Sintoma                                              | O que fazer                                                                                                                                                                                                                                            |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| O app mostra "Não foi possível conectar ao servidor" | Confira se o backend está rodando e se o celular está na mesma rede. No Windows, libere o Node.js no firewall para redes privadas (a porta 3000 precisa aceitar conexões)                                                                              |
+| Mesmo na mesma rede o app não conecta                | Crie `app/.env` copiando `app/.env.example` e coloque o IP do computador em `EXPO_PUBLIC_API_URL`. Depois rode `npx expo start -c`                                                                                                                     |
+| `/saude` responde "Banco de dados indisponível"      | O backend está no ar, mas não alcança o MySQL. Olhe o terminal do backend: ele mostra o motivo logo na partida. Normalmente é o MySQL desligado (Start no XAMPP), o banco ainda não criado (`npm run banco:seed`) ou usuário e senha errados no `.env` |
+| `ER_ACCESS_DENIED_ERROR` ao criar o banco            | Usuário ou senha do MySQL diferentes do padrão. Ajuste `DB_USER` e `DB_PASSWORD` em `backend/.env`                                                                                                                                                     |
+| `ECONNREFUSED` ao criar o banco                      | O MySQL não está ligado ou usa outra porta. Confira `DB_PORT`                                                                                                                                                                                          |
+| O Expo avisa que alguma versão de pacote não bate    | Rode `npx expo install --check` dentro de `app/`                                                                                                                                                                                                       |
 
 ## Testes
 
@@ -117,16 +117,17 @@ Eles cobrem cadastro e login, validações, CRUD de listas, lembretes e subtaref
 
 ## Documentação
 
-| Arquivo | Conteúdo |
-|---|---|
-| `docs/API.md` | Rotas, parâmetros, exemplos de requisição e resposta |
-| `docs/postman_collection.json` | Coleção para importar no Postman |
-| `docs/ARQUITETURA.md` | Como as partes se conectam, com o diagrama |
-| `docs/REQUISITOS.md` | Cada exigência da atividade e onde ela está no projeto |
-| `docs/COMO_FUNCIONA.md` | Guia para explicar o projeto na apresentação |
-| `docs/RELATORIO_PARTICIPACAO.md` | Modelo do relatório de participação |
-| `docs/ROTEIRO_VIDEO.md` | Roteiro para gravar o vídeo |
-| `banco/schema.sql` | Script de criação das tabelas |
+| Arquivo                          | Conteúdo                                                   |
+| -------------------------------- | ---------------------------------------------------------- |
+| `docs/API.md`                    | Rotas, parâmetros, exemplos de requisição e resposta       |
+| `docs/postman_collection.json`   | Coleção para importar no Postman                           |
+| `docs/ARQUITETURA.md`            | Como as partes se conectam, com o diagrama                 |
+| `docs/REQUISITOS.md`             | Cada exigência da atividade e onde ela está no projeto     |
+| `docs/COMO_FUNCIONA.md`          | Guia para explicar o projeto na apresentação               |
+| `docs/PLANO_DE_TESTES.md`        | Casos de teste para executar no celular e registro de bugs |
+| `docs/RELATORIO_PARTICIPACAO.md` | Modelo do relatório de participação                        |
+| `docs/ROTEIRO_VIDEO.md`          | Roteiro para gravar o vídeo                                |
+| `banco/schema.sql`               | Script de criação das tabelas                              |
 
 ## Metodologia
 
@@ -134,11 +135,11 @@ O projeto usa Scrum, com o Trello para dividir tarefas e acompanhar o andamento.
 
 ## Equipe
 
-| Nome | Função |
-|---|---|
-| Jailton dos Santos Vieira Filho | Scrum Master, backend |
-| Luiz Augusto Correia Freire | Product Owner, frontend |
-| Luís Felipe Silva Oliveira | Desenvolvedor, UI/UX |
-| Darlan Lima Pereira da Silva | Desenvolvedor, UI/UX |
+| Nome                              | Função                  |
+| --------------------------------- | ----------------------- |
+| Jailton dos Santos Vieira Filho   | Scrum Master, backend   |
+| Luiz Augusto Correia Freire       | Product Owner, frontend |
+| Luís Felipe Silva Oliveira        | Desenvolvedor, UI/UX    |
+| Darlan Lima Pereira da Silva      | Desenvolvedor, UI/UX    |
 | Pedro Henrique Nogueira de Araújo | Desenvolvedor, frontend |
-| (6º integrante) | |
+| (6º integrante)                   |                         |
