@@ -1,5 +1,5 @@
 // Monta o app Express. O server.js só chama listen(); os testes importam este arquivo.
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 const express = require('express');
 const cors = require('cors');
 const routes = require('./routes');

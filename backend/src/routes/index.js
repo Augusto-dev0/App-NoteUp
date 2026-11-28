@@ -7,7 +7,9 @@ router.get('/saude', async (req, res) => {
   try {
     await db.query('SELECT 1');
     res.json({ status: 'ok' });
-  } catch {
+  } catch (erro) {
+    // O motivo real aparece no terminal do backend (a resposta ao app não revela detalhes)
+    console.error('Falha ao consultar o banco:', erro.code || '', erro.message);
     res.status(503).json({ erro: 'Banco de dados indisponível' });
   }
 });
