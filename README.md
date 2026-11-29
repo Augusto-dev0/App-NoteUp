@@ -1,8 +1,10 @@
 # NoteUp
 
-Aplicativo mobile para organizar tarefas, compromissos e lembretes. Projeto da segunda unidade (AV2) de Desenvolvimento Mobile, UNINASSAU.
+Projeto da segunda unidade (AV2) de Desenvolvimento Mobile, UNINASSAU.
 
-O usuário cria uma conta, cadastra lembretes com data, hora, prioridade e subtarefas, agrupa tudo em listas e encontra o que precisa pela busca. O que é excluído vai para uma lixeira e pode ser restaurado. Ao escolher a data de um lembrete, o app avisa se ela é feriado nacional.
+O objetivo do projeto é aplicar na prática os conhecimentos adquiridos durante a disciplina, utilizando tecnologias e conceitos voltados ao desenvolvimento de aplicativos mobile, como React Native, Expo, navegação entre telas, consumo de APIs REST, persistência de dados, autenticação e integração com serviços externos.
+
+A aplicação consiste em um aplicativo de lembretes, o NoteUp, desenvolvido para ajudar o usuário a organizar tarefas, compromissos e lembretes do dia a dia. O usuário cria uma conta, cadastra lembretes com data, hora, prioridade e subtarefas, agrupa tudo em listas e encontra o que precisa pela busca. Os itens excluídos vão para uma lixeira e podem ser restaurados. Ao escolher a data de um lembrete, o app também avisa se ela é feriado nacional, usando a BrasilAPI.
 
 Público-alvo: estudantes, trabalhadores e qualquer pessoa que precise organizar a rotina.
 
@@ -142,4 +144,4 @@ O projeto usa Scrum, com o Trello para dividir tarefas e acompanhar o andamento.
 | Luís Felipe Silva Oliveira        | Desenvolvedor, UI/UX    |
 | Darlan Lima Pereira da Silva      | Desenvolvedor, UI/UX    |
 | Pedro Henrique Nogueira de Araújo | Desenvolvedor, frontend |
-| (6º integrante)                   |                         |
+| Victor de almeida farias          | Desenvolvedor, backend  |       |                         |
