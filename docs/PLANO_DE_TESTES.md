@@ -11,17 +11,6 @@ Quem executa preenche as colunas de resultado e as tabelas de ambiente e de bugs
 3. Em cada caso, marque `OK` ou `Falhou`. Se falhou, anote o que aconteceu e tire um print.
 4. Registre cada problema na tabela de bugs e avise o grupo. Quem escreveu a parte corrigida refaz o caso depois.
 
-## Ambiente do teste
-
-| Item | Valor |
-|---|---|
-| Quem testou | |
-| Data | |
-| Celular e versão do sistema | |
-| Versão do Expo Go | |
-| Sistema do computador | |
-| Backend rodando em | |
-
 ## Casos de teste
 
 ### Conta e sessão
@@ -111,21 +100,3 @@ Quem executa preenche as colunas de resultado e as tabelas de ambiente e de bugs
 | CT46 | Ligar o backend e tocar em "Tentar novamente" | Os lembretes carregam | | |
 | CT47 | Com o backend parado, tentar salvar um lembrete | Alerta de erro e a tela de criação continua aberta | | |
 | CT48 | Entrar com duas contas diferentes, uma de cada vez | Uma conta nunca vê as listas e os lembretes da outra | | |
-
-## Registro de bugs
-
-| ID | Caso | Tela | O que aconteceu | Gravidade (baixa, média, alta) | Quem corrige | Situação |
-|---|---|---|---|---|---|---|
-| B01 | | | | | | |
-| B02 | | | | | | |
-| B03 | | | | | | |
-
-## Resumo da rodada
-
-| Item | Quantidade |
-|---|---|
-| Casos executados | |
-| Casos que passaram | |
-| Casos que falharam | |
-| Bugs corrigidos | |
-| Bugs que ficaram abertos | |
