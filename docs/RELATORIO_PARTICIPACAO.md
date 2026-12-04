@@ -47,7 +47,7 @@ Parte do projeto que consegue explicar sem consultar o código:
 - Luís Felipe Silva Oliveira
 - Darlan Lima Pereira da Silva
 - Pedro Henrique Nogueira de Araújo
-- (nome do 6º integrante)
+- Victor de almeida farias
 
 ## Organização do trabalho
 
